@@ -1,0 +1,84 @@
+Datenschutzerklärung für SongPool
+
+Stand: Dezember 2026
+Verantwortlicher: Silas Knauer (Kontakt: silas.knauer@gmail.com)
+
+1. Überblick & Grundsatz
+
+Vielen Dank für dein Interesse an SongPool. Der Schutz deiner persönlichen Daten ist uns ein wichtiges Anliegen. SongPool folgt einem Local-First-Prinzip: Deine Songs, ChordPro-Charts, PDFs, Audiodateien, Annotationen, Setlists und Einstellungen werden standardmäßig lokal auf deinem Gerät (lokale SQLite-Datenbank und privates App-Verzeichnis) gespeichert. SongPool enthält keine Werbung und kein Tracking.
+
+2. Verarbeitete Datenarten und Verarbeitungszwecke
+
+a) Lokale Anwendungsdaten & lokale Texterkennung (OCR)
+• Verarbeitete Daten: Von dir erstellte oder importierte Songtexte, Akkorde, PDFs, Audiodateien, Setlists, Anmerkungen und Einstellungen.
+• Zweck & Ort: Ausschließlich lokale Speicherung auf deinem Gerät zur Bereitstellung der App-Funktionen. Die optische Texterkennung (ONNX Runtime / PaddleOCR) läuft zu 100 % lokal auf deinem Gerät – es werden keine Bild- oder Textdaten an externe Server gesendet.
+• Rechtsgrundlage: Vertragserfüllung bzw. Bereitstellung der App-Funktionalität (Art. 6 Abs. 1 lit. b DSGVO).
+
+b) Optionaler Cloud-Sync (Google Drive & Dropbox)
+• Verarbeitete Daten: Autorisierungs-Tokens (OAuth 2.0 / PKCE) sowie Bibliotheksdaten und Dateien zur Synchronisation.
+• Zweck: Nur wenn du Cloud-Sync aktivierst, überträgt SongPool deine Bibliothek ausschließlich in deinen persönlichen Google-Drive-App-Bereich (drive.appdata) bzw. deinen Dropbox-Ordner, um deine Geräte zu synchronisieren.
+• Kontrolle: Sync ist vollständig optional und kann jederzeit in den Einstellungen deaktiviert, abgemeldet oder bereinigt werden.
+• Rechtsgrundlage: Einwilligung bzw. Vertragserfüllung (Art. 6 Abs. 1 lit. a / lit. b DSGVO).
+
+c) Optionale Absturz- & Fehlerberichte (Sentry)
+• Verarbeitete Daten: Anonymisierte bzw. pseudonymisierte Absturz-Logs, Stack-Traces, App- und Betriebssystem-Version sowie technische Diagnosedaten.
+• Zweck & Datenschutz-Voreinstellungen: Automatische Absturzberichte sind standardmäßig deaktiviert und erfordern deine ausdrückliche Zustimmung (Opt-in beim Erststart oder in den Einstellungen). Bei Aktivierung werden Berichte an den EU-Ingest-Endpunkt von Sentry (*.ingest.de.sentry.io) gesendet (ohne Standard-PII, ohne Performance-Tracing/Session-Replay und mit lokaler Bereinigung von E-Mails, Tokens, IP-Adressen und lokalen Benutzerpfaden). Manuelle Fehlerberichte verzichten standardmäßig auf Name und E-Mail.
+• Rechtsgrundlage: Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) bzw. nutzerinitiierte Anfrage bei manuellen Meldungen (Art. 6 Abs. 1 lit. a / lit. b DSGVO).
+
+d) Optionale ChurchTools-Integration
+• Verarbeitete Daten: Deine konfigurierte ChurchTools-Server-URL, Zugangs-Tokens/Session-Cookies sowie importierte bzw. synchronisierte Ablaufpläne und Songs.
+• Zweck & Sicherheit: Die Kommunikation erfolgt ausschließlich verschlüsselt über HTTPS direkt mit deiner ChurchTools-Instanz; Zugangsdaten werden lokal im verschlüsselten Schlüsselspeicher des Betriebssystems abgelegt.
+• Rechtsgrundlage: Vertragserfüllung / Nutzerinitiative (Art. 6 Abs. 1 lit. b DSGVO).
+
+e) Metadaten-Autofill & Remote Config
+• Verarbeitete Daten: Bei optionaler Song-/Künstlersuche die Suchanfrage sowie technisch notwendige Verbindungsdaten (z. B. IP-Adresse); beim App-Start Plattform- und Versionsinformationen zum Abruf von Feature-Flags (/v1/config).
+• Zweck: Bereitstellung der optionalen Metadaten-Suche (über SongPools API-Worker und Supabase) sowie technischer Kompatibilitäts- und Sicherheitssteuerung, ohne persistente Benutzerkonten anzulegen.
+• Rechtsgrundlage: Bereitstellung der gewünschten Funktion bzw. berechtigtes Interesse an Stabilität und Sicherheit (Art. 6 Abs. 1 lit. b / lit. f DSGVO).
+
+f) Integrierter Web-Browser, Web-Import & YouTube
+• Verarbeitete Daten: Von dir aufgerufene URLs, Webseiteninhalte, HTTP-Header sowie ggf. Cookies der besuchten Drittanbieter-Websites.
+• Zweck: Direktes Aufrufen und Importieren von Songs oder Einbinden von YouTube-Medien direkt von deinem Gerät aus. SongPool setzt selbst keine Tracking-Cookies; alle WebView-Cookies können jederzeit unter Einstellungen → Info → Datenschutz („Browser-Cookies löschen“) entfernt werden.
+• Rechtsgrundlage: Nutzerinitiierte Funktion (Art. 6 Abs. 1 lit. b DSGVO).
+
+g) Lokale Netzwerkfunktionen (Nearby Share, Bühnen-Projektion & Web-Editor)
+• Verarbeitete Daten: Lokale WLAN-IP-Adresse, mDNS-Signale sowie Songs/Steuerbefehle im lokalen Netzwerk.
+• Zweck: Direktes Teilen mit Geräten im selben WLAN (Nearby Share), lokale Bühnen-Projektion und Pflege der Bibliothek über den PIN-geschützten lokalen Web-Editor. Es werden keine Daten an externe Cloud-Server gesendet.
+• Rechtsgrundlage: Durchführung der lokalen Funktion auf deinen Wunsch (Art. 6 Abs. 1 lit. b DSGVO).
+
+h) Optionale KI-Brücke (MCP Relay)
+• Verarbeitete Daten: Verschlüsselte WebSocket-Verbindung, Pairing-Codes, gehashte Geräte-/Zugriffstoken sowie nur die von dir freigegebenen Bibliotheksdaten.
+• Zweck: Standardmäßig deaktiviert (Opt-in). Bei Aktivierung verbindet sich SongPool mit einem in der EU betriebenen Cloudflare-Relay (Durable Objects / KV), um deinen gewählten KI-Assistenten per OAuth 2.1 oder Personal Access Token zu verbinden. Die Freigabe von Liedtexten und ändernde Aktionen sind standardmäßig deaktiviert. Daten, die an deinen gewählten KI-Assistenten übertragen werden, unterliegen dessen Datenschutzbestimmungen.
+• Rechtsgrundlage: Ausdrückliche Einwilligung / Nutzerinitiative (Art. 6 Abs. 1 lit. a / lit. b, Art. 49 Abs. 1 lit. a DSGVO).
+
+3. Erforderliche Geräte-Berechtigungen
+
+SongPool fordert Berechtigungen nur bei Nutzung der jeweiligen Funktion an:
+• Kamera & Fotomediathek: Dokumenten-Scanner zum Digitalisieren von Notenblättern, QR-Codes und Bildimport.
+• Mikrofon: Integriertes Stimmgerät (Tuner) sowie lokale Audioaufnahmen.
+• Netzwerk/Internet: Optionaler Cloud-Sync (Google Drive / Dropbox), ChurchTools, opt-in Absturzberichte (Sentry), Metadaten-Suche, Remote Config, Web-Import und opt-in MCP Relay.
+• Lokales Netzwerk & Bluetooth/MIDI: Nearby Share, lokaler Web-Editor, Bühnen-Projektion, Bluetooth-Fußpedale und MIDI-Controller.
+
+4. Drittlandtransfers (Art. 44–49 DSGVO)
+
+Sofern optionale Cloud- oder Infrastrukturdienste US-Anbieter einbinden (z. B. Cloudflare, Google, Dropbox, Sentry, Supabase), stützen sich Übermittlungen auf das EU-US Data Privacy Framework (DPF) und/oder EU-Standardvertragsklauseln (SCCs) in Verbindung mit technischer Datenminimierung.
+
+5. Speicherdauer und Löschung
+
+• Lokale Daten: Bleiben auf deinem Gerät gespeichert, bis du sie in der App löschst oder die App deinstallierst.
+• Cloud-Sync-Daten (Google Drive / Dropbox): Bleiben in deinem persönlichen Cloud-Konto, bis du sie dort oder über die Sync-Einstellungen entfernst.
+• Diagnosedaten (Sentry): Werden gemäß Projektkonfiguration nach 30–90 Tagen automatisch gelöscht.
+• MCP Relay: Pairing-Codes verfallen nach 5 Minuten, OAuth-States nach 10 Minuten; Zugriffstoken bestehen nur bis zum Widerruf.
+
+6. Deine Rechte nach der DSGVO
+
+Du hast jederzeit das Recht auf:
+• Widerruf erteilter Einwilligungen mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO)
+• Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO) und Löschung (Art. 17 DSGVO)
+• Einschränkung der Verarbeitung (Art. 18 DSGVO) und Datenübertragbarkeit (Art. 20 DSGVO)
+• Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21 DSGVO)
+• Beschwerde bei einer Datenschutzaufsichtsbehörde (Art. 77 DSGVO)
+
+7. Kontakt
+
+Silas Knauer
+E-Mail: silas.knauer@gmail.com
